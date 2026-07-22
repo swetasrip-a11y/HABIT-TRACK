@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabitFlow Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero-panel">
+      <div>
+        <span class="eyebrow">HabitFlow</span>
+        <h1>Track better habits, keep history, and stay motivated.</h1>
+        <p>Login to save your progress, get recommendations, and review your completion history.</p>
+      </div>
+      <div class="user-panel">
+        <p class="user-label">Guest</p>
+        <button id="auth-button" class="secondary">Login</button>
+      </div>
+    </header>
+
+    <section class="section login-panel hidden" id="login-panel">
+      <div class="section-head">
+        <h2>Login</h2>
+        <p>Start a session and save your habits in the browser.</p>
+      </div>
+      <form id="login-form">
+        <label>
+          Your name
+          <input id="username-input" type="text" placeholder="e.g. Maya" required />
+        </label>
+        <button type="submit">Continue</button>
+      </form>
+    </section>
+
+    <section class="section card-grid main-app hidden" id="app-panel">
+      <article class="card summary-card">
+        <h2>Daily Momentum</h2>
+        <p>Build one small habit at a time and watch your streak grow.</p>
+        <div class="summary-stats">
+          <div>
+            <span id="habit-count">0</span>
+            <p>Habits tracked</p>
+          </div>
+          <div>
+            <span id="complete-count">0</span>
+            <p>Completed today</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card action-card">
+        <div class="section-head">
+          <h2>Add a habit</h2>
+          <p>Keep your routine focused with simple daily goals.</p>
+        </div>
+        <form id="habit-form">
+          <label>
+            Habit name
+            <input id="habit-name" type="text" placeholder="Drink water, stretch, read" required />
+          </label>
+          <label>
+            Category
+            <select id="habit-category">
+              <option value="Health">Health</option>
+              <option value="Learning">Learning</option>
+              <option value="Wellness">Wellness</option>
+              <option value="Focus">Focus</option>
+            </select>
+          </label>
+          <button type="submit">Add habit</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="section main-app hidden" id="habit-section">
+      <div class="section-head">
+        <h2>Your habits</h2>
+        <p>Tap a habit to mark it complete. Use category filters to stay focused.</p>
+      </div>
+      <div class="filters" id="category-filters"></div>
+      <div id="habit-list" class="habit-list"></div>
+      <div class="action-row">
+        <button id="reset-button" class="secondary">Reset all completions</button>
+      </div>
+    </section>
+
+    <section class="section stats-panel main-app hidden" id="history-section">
+      <div class="section-head">
+        <h2>History & Recommendations</h2>
+        <p>Review your recent progress and add recommended routines.</p>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card">
+          <h3>Weekly streak</h3>
+          <p id="streak-count">0 days</p>
+        </div>
+        <div class="progress-card">
+          <h3>Completion rate</h3>
+          <p id="completion-rate">0%</p>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3>Weekly progress</h3>
+        <canvas id="progress-chart"></canvas>
+      </div>
+      <div class="split-grid">
+        <div class="history-card">
+          <h3>Recent activity</h3>
+          <ul id="completion-history"></ul>
+        </div>
+        <div class="history-card">
+          <h3>Recommended habits</h3>
+          <div id="recommendation-list" class="recommendation-list"></div>
+        </div>
+      </div>
+      <div class="data-panel">
+        <button id="export-button" class="secondary">Export data</button>
+        <button id="import-button" class="secondary">Import data</button>
+        <input id="import-file" type="file" accept="application/json" class="hidden" />
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -8,6 +8,9 @@ A pastel-themed habit tracker built for a resume project. This app demonstrates:
 - Export/import of user data as JSON
 - Chart.js integration for a visual weekly progress report
 
+  # Google drive link for demo video
+  https://drive.google.com/file/d/1xlQ9o_g6awOP4DIBOSTz0OBneY6UN10R/view?usp=sharing
+
 ## Files
 
 - `index.html` — app structure and content
